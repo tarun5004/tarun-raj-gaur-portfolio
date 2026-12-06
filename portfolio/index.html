@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Tarun Raj Gaur builds AI platforms, backend services, and developer tools. Browse live projects and open-source contributions.">
+  <meta name="theme-color" content="#101013">
+  <title>Tarun Raj Gaur — Full-stack AI Systems Engineer</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header"><div class="shell header-inner">
+    <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"></span> Tarun Raj Gaur</a>
+    <button class="menu" type="button" aria-controls="navigation" aria-expanded="false" hidden>Menu</button>
+    <nav id="navigation" aria-label="Main navigation"><a href="#work">Projects</a><a href="#cloud">Cloud</a><a href="#opensource">Open source</a><a href="#skills">Skills</a><a href="#about">About</a><a class="nav-contact" href="#contact">Contact <span aria-hidden="true">→</span></a></nav>
+  </div></header>
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="hero-title"><div class="shell hero-inner">
+      <div class="hero-copy">
+        <p class="eyebrow hero-role">Full-stack AI systems engineer</p>
+        <h1 id="hero-title"><span>Tarun</span><span>Raj Gaur<span class="hero-dot">.</span></span></h1>
+        <p class="intro">I build AI platforms, backend services, and developer tools, with a focus on how they behave in production.</p>
+        <div class="hero-actions"><a class="button primary" href="#work">Explore projects <span aria-hidden="true">↓</span></a><a class="inline-link" href="https://github.com/tarun5004">GitHub <span aria-hidden="true">→</span></a></div>
+      </div>
+      <div class="hero-portrait"><div class="portrait-orbit" aria-hidden="true"></div><img src="assets/portrait-cutout.png" alt="Tarun Raj Gaur in a dark suit" width="1280" height="853" fetchpriority="high"></div>
+    </div></section>
+    <section class="section work shell" id="work" aria-labelledby="work-title">
+      <div class="section-heading"><h2 id="work-title">Selected projects<span>.</span></h2><a class="inline-link" href="https://github.com/tarun5004">GitHub pins <span aria-hidden="true">→</span></a></div>
+      <div class="project-filters filters" id="project-filters" role="group" aria-label="Filter projects" hidden>
+        <button type="button" data-project-filter="all" aria-pressed="true">All projects</button>
+        <button type="button" data-project-filter="ai" aria-pressed="false">AI systems</button>
+        <button type="button" data-project-filter="commerce" aria-pressed="false">Commerce &amp; retail</button>
+        <button type="button" data-project-filter="backend" aria-pressed="false">Backend</button>
+        <button type="button" data-project-filter="collaborative" aria-pressed="false">Collaborative projects</button>
+      </div>
+      <p class="project-filter-status" id="project-filter-status" role="status"></p>
+      <article class="project-row" id="prism-ai" data-kind="ai" data-reveal>
+  <div class="project-copy"><p class="eyebrow">AI code review</p><h3><a href="work/prism-ai/">PRism AI</a></h3><p>Turns GitHub pull requests into evidence-backed review reports. Review jobs run through Azure Queue, with a human approval step before publishing.</p><p class="project-stack">Python · FastAPI · LangGraph · Azure</p><div class="project-actions"><a class="button primary" href="https://prism-demo-standard-web.icypebble-5f4a6cbb.malaysiawest.azurecontainerapps.io/demo">Live demo <span aria-hidden="true">→</span></a><a class="inline-link" href="work/prism-ai/">Case study <span aria-hidden="true">→</span></a><a class="inline-link" href="https://github.com/tarun5004/prism-ai">GitHub <span aria-hidden="true">→</span></a></div></div>
+  <figure class="project-visual"><a class="project-image-link" href="https://prism-demo-standard-web.icypebble-5f4a6cbb.malaysiawest.azurecontainerapps.io/demo" aria-label="Open PRism AI"><img src="assets/projects/prism-ai.jpg" alt="PRism AI — Public review demo" width="1400" height="880" loading="lazy" decoding="async"></a><figcaption>Public review demo</figcaption></figure>
+ </article>
+<article class="project-row" id="agentforge" data-kind="ai" data-reveal>
+  <div class="project-copy"><p class="eyebrow">AI coding workspace</p><h3><a href="work/agentforge/">AgentForge</a></h3><p>A local workspace for planning and building frontend projects with AI. It saves immutable revisions and can build a restricted Docker preview for a selected revision.</p><p class="project-stack">Next.js · TypeScript · MongoDB · Docker</p><div class="project-actions"><a class="inline-link" href="work/agentforge/">Case study <span aria-hidden="true">→</span></a><a class="inline-link" href="https://github.com/tarun5004/AgentForge">GitHub <span aria-hidden="true">→</span></a></div></div>
+  <figure class="project-visual architecture"><figcaption>Architecture overview</figcaption><ol class="architecture-flow"><li>Prompt</li><li>AI orchestrator</li><li>Saved revision</li><li>Local preview</li></ol></figure>
+ </article>
+<article class="project-row" id="proxiai" data-kind="ai" data-reveal>
+  <div class="project-copy"><p class="eyebrow">Governed AI gateway</p><h3><a href="work/proxiai/">ProxiAI</a></h3><p>Applies tenant policy and masks sensitive data before requests reach an AI provider. Records usage, policy decisions, and outcomes for audit.</p><p class="project-stack">TypeScript · Redis · BullMQ · AWS</p><div class="project-actions"><a class="button primary" href="https://app.proxiai.me/demo-admin">Live demo <span aria-hidden="true">→</span></a><a class="inline-link" href="work/proxiai/">Case study <span aria-hidden="true">→</span></a><a class="inline-link" href="https://github.com/tarun5004/ProxyAi">GitHub <span aria-hidden="true">→</span></a></div></div>
+  <figure class="project-visual"><a class="project-image-link" href="https://proxyai-landing.vercel.app/" aria-label="Open ProxiAI product site"><img src="assets/projects/proxiai.jpg" alt="ProxiAI — Public product site" width="1400" height="880" loading="lazy" decoding="async"></a><figcaption>Public product site</figcaption></figure>
+ </article>
+
+<article class="project-row" id="drapelab" data-kind="commerce" data-reveal>
+  <div class="project-copy"><p class="eyebrow">Fashion photography studio · in progress</p><h3><a href="work/drapelab/">DrapeLab</a></h3><p>A browser-based prototype for planning garment shoots. Explore before-and-after comparisons, angles, and an asset library, then preview a shoot with your own garment references and prepared sample results.</p><p class="project-stack">HTML · CSS · JavaScript modules</p><div class="project-actions"><a class="inline-link" href="work/drapelab/">Case study <span aria-hidden="true">→</span></a><a class="inline-link" href="https://github.com/tarun5004/drapelab">GitHub <span aria-hidden="true">→</span></a></div></div>
+  <figure class="project-visual"><a class="project-image-link" href="work/drapelab/" aria-label="See the DrapeLab case study"><img src="assets/projects/drapelab.jpg" alt="DrapeLab Studio with garment reference inputs and prepared sample outputs" width="1400" height="880" loading="lazy" decoding="async"></a><figcaption>Local Studio prototype · example imagery credited to Modelfy in the repository</figcaption></figure>
+</article>
+
+<article class="project-row" id="vastra" data-kind="commerce" data-reveal>
+  <div class="project-copy">
+    <p class="eyebrow">Custom apparel manufacturing</p>
+    <h3>Vastra by Raj Bala Sports</h3>
+    <p>Vastra helps creators, brands, teams, and schools make clothing under their own label. The range covers tees, polos, sportswear, dresses, and uniforms.</p>
+    <p>Customers can browse sample garments and design references, then share a brief for a custom quote. Vastra helps them choose the fabric and fit, approve a sample, and confirm sizes, quantities, packaging, and dispatch before bulk production.</p>
+    <div class="project-actions"><a class="button primary" href="https://trg-creator-store-demo.flowyflint1024.chatgpt.site/">Explore Vastra <span aria-hidden="true">→</span></a><a class="inline-link" href="https://trg-creator-store-demo.flowyflint1024.chatgpt.site/store">Browse the catalog <span aria-hidden="true">→</span></a></div>
+    <p class="project-stack">Private demo · sign-in required</p>
+  </div>
+  <figure class="project-visual">
+    <a class="project-image-link" href="https://trg-creator-store-demo.flowyflint1024.chatgpt.site/" aria-label="Explore the Vastra storefront"><img src="assets/projects/vastra.jpg" alt="Vastra storefront homepage introducing custom clothing manufacturing for creators and teams" width="1440" height="900" loading="lazy" decoding="async"></a>
+    <figcaption>Vastra storefront and manufacturing overview</figcaption>
+  </figure>
+</article>
+<article class="project-row" id="collabify-server" data-kind="backend" data-reveal>
+  <div class="project-copy"><p class="eyebrow">Collaboration backend · fork</p><h3><a href="work/collabify-server/">Collabify Server</a></h3><p>A fork of the team-built collaboration backend covering workspaces, issues, chat, and notifications. The upstream contributors are credited in the repository.</p><p class="project-stack">Bun · Hono · GraphQL · PostgreSQL · Redis</p><div class="project-actions"><a class="inline-link" href="work/collabify-server/">Case study <span aria-hidden="true">→</span></a><a class="inline-link" href="https://github.com/tarun5004/collabify-server">GitHub <span aria-hidden="true">→</span></a></div></div>
+  <figure class="project-visual architecture"><figcaption>Architecture overview</figcaption><ol class="architecture-flow"><li>HTTP + WebSockets</li><li>Hono + GraphQL</li><li>Feature modules</li><li>PostgreSQL + Redis</li></ol></figure>
+ </article>
+<article class="project-row" id="trg-store" data-kind="commerce" data-reveal>
+  <div class="project-copy"><p class="eyebrow">E-commerce frontend</p><h3><a href="work/trg-store/">TRG Store</a></h3><p>A responsive storefront with product search, category filters, a wishlist, and a cart. The hosted catalog uses a browser-local demo sign-in.</p><p class="project-stack">React · Vite · Tailwind CSS</p><div class="project-actions"><a class="button primary" href="https://trg-store-eight.vercel.app/products">Open storefront <span aria-hidden="true">→</span></a><a class="inline-link" href="work/trg-store/">Case study <span aria-hidden="true">→</span></a><a class="inline-link" href="https://github.com/tarun5004/TRG-store">GitHub <span aria-hidden="true">→</span></a></div></div>
+  <figure class="project-visual"><a class="project-image-link" href="https://trg-store-eight.vercel.app/products" aria-label="Open TRG Store"><img src="assets/projects/trg-catalog.jpg" alt="TRG Store — Hosted catalog · browser-local demo" width="1400" height="880" loading="lazy" decoding="async"></a><figcaption>Hosted catalog · browser-local demo</figcaption></figure>
+ </article>
+<article class="project-row" id="flash-sale-engine" data-kind="backend commerce" data-reveal>
+  <div class="project-copy"><p class="eyebrow">Commerce backend prototype</p><h3><a href="work/flash-sale-engine/">Flash Sale Engine</a></h3><p>Explores stock locking, order transactions, and simulated payment compensation in FastAPI, with a separate mock storefront.</p><p class="project-stack">Python · FastAPI · SQLAlchemy</p><div class="project-actions"><a class="inline-link" href="work/flash-sale-engine/">Case study <span aria-hidden="true">→</span></a><a class="inline-link" href="https://github.com/tarun5004/Flash_Sale_Engine">GitHub <span aria-hidden="true">→</span></a></div></div>
+  <figure class="project-visual"><img src="assets/projects/flash-sale-engine.jpg" alt="Flash Sale Engine — Local storefront prototype" width="1400" height="880" loading="lazy" decoding="async"><figcaption>Local storefront prototype</figcaption></figure>
+ </article>
+      <section class="collaboration-section" id="collaborations" aria-labelledby="collaborations-title">
+        <div class="section-heading"><h2 id="collaborations-title">Collaborative work<span>.</span></h2></div>
+        <p class="collaboration-intro">I worked with both teams on features across their storefronts.</p>
+        <article class="collaboration-row" data-kind="collaborative" aria-labelledby="hypefly-title">
+          <div>
+            <h3 id="hypefly-title">Hype Fly India</h3>
+            <p>A sneaker and streetwear store with curated drops and collections.</p>
+          </div>
+          <a class="inline-link" href="https://hypefly.co.in/">View Hype Fly <span aria-hidden="true">→</span></a>
+          <a class="project-image-link collaboration-preview" href="https://hypefly.co.in/" aria-label="Open the Hype Fly homepage">
+            <img src="assets/projects/hypefly-home.jpg" alt="Hype Fly India homepage with its navigation and featured collections" width="1440" height="900" loading="lazy" decoding="async">
+          </a>
+        </article>
+        <article class="collaboration-row" data-kind="collaborative" aria-labelledby="gochk-title">
+          <div>
+            <h3 id="gochk-title">CHK (GOCHK)</h3>
+            <p>A footwear storefront built around the Stride OG sneaker and its colourways.</p>
+          </div>
+          <a class="inline-link" href="https://gochk.co/">View GOCHK <span aria-hidden="true">→</span></a>
+          <a class="project-image-link collaboration-preview" href="https://gochk.co/" aria-label="Open the GOCHK homepage">
+            <img src="assets/projects/gochk-home.jpg" alt="GOCHK homepage featuring the Stride OG sneaker campaign" width="1440" height="900" loading="lazy" decoding="async">
+          </a>
+        </article>
+      </section>
+    </section>
+    <section class="section cloud-section" id="cloud" aria-labelledby="cloud-title"><div class="shell">
+      <div class="section-heading"><h2 id="cloud-title">Cloud &amp; DevOps<span>.</span></h2></div>
+      <p class="cloud-intro">For ProxiAI, the challenge was promoting a tested release and recovering the demo safely. For PRism AI, it was keeping GitHub reviews running after the webhook request had already ended. Expand each step to see what I built and verified.</p>
+      <div class="cloud-stories">
+        <article class="cloud-story" id="aws-story">
+          <p class="eyebrow">AWS / ProxiAI</p>
+          <h3>A release I can roll back</h3>
+          <p>I split the gateway into a frontend, an API, and a background worker so web traffic and queue processing could be checked and deployed separately.</p>
+          <ol class="cloud-flow" aria-label="AWS deployment flow"><li>GitHub Actions</li><li>Amazon ECR</li><li>ECS / Fargate</li><li>Health &amp; rollback</li></ol>
+          <details name="aws-flow" open><summary>Build and promote an image</summary><p>Docker images go into ECR. GitHub Actions uses AWS OIDC, and the release promotes the same image digest tested in staging. CloudFormation templates define the registry, networking and service infrastructure.</p></details>
+          <details name="aws-flow"><summary>Route traffic and check readiness</summary><p>An Application Load Balancer routes the public frontend and API, with Route 53 and ACM for DNS and TLS. The BullMQ worker runs without public ingress. CloudWatch logs, API readiness checks, and a Redis-backed worker heartbeat cover different failure modes.</p></details>
+          <details name="aws-flow"><summary>Recover the demo</summary><p>The documented recovery run restored the public frontend and API and returned HTTP 200. Worker health and final production certification remained release gates. The repo includes snapshot, stop/start, and rollback procedures.</p></details>
+          <a class="inline-link" href="https://github.com/tarun5004/ProxyAi/blob/main/docs/07_DEPLOYMENT_ARCHITECTURE.md">AWS deployment notes <span aria-hidden="true">→</span></a>
+        </article>
+        <article class="cloud-story" id="azure-story">
+          <p class="eyebrow">Azure / PRism AI</p>
+          <h3>A review that outlives the webhook</h3>
+          <p>I used a durable queue to hand work off from GitHub to a review worker. The webhook can acknowledge the event while the worker processes the diff and saves the report.</p>
+          <ol class="cloud-flow" aria-label="Azure review flow"><li>GitHub webhook</li><li>Azure Storage Queue</li><li>Worker + private agent</li><li>Saved review</li></ol>
+          <details name="azure-flow" open><summary>Deploy the services</summary><p>Bicep defines the Azure Container Apps setup. The web/API, worker and private Python agent run in separate containers, with managed identities for queue access and internal ingress for the agent.</p></details>
+          <details name="azure-flow"><summary>Process a job and keep its evidence</summary><p>The worker claims jobs atomically and calls the private FastAPI/LangGraph agent. MongoDB stores job state, checkpoints and validated review findings. Publishing a review back to GitHub requires human approval.</p></details>
+          <details name="azure-flow"><summary>Verify the real queue-to-inbox path</summary><p>The release ledger records a review of an owned fixture that passed through the Azure queue, worker and private agent. The report was saved and an automatic review-ready email reached the inbox. Hosted CI was tracked separately from that release verification.</p></details>
+          <a class="inline-link" href="https://github.com/tarun5004/prism-ai/blob/feat/bounded-python-review-agent/docs/FEATURE_ROADMAP.md#2026-11-18-agent-release-accepted-on-azure">Azure release evidence <span aria-hidden="true">→</span></a>
+        </article>
+      </div>
+    </div></section>
+    <section class="section source-section" id="opensource" aria-labelledby="source-title"><div class="shell">
+      <div class="section-heading"><h2 id="source-title">Open source<span>.</span></h2><p>4 merged · 3 open</p></div>
+      <ul class="pr-list"><li><a href="https://github.com/meta/lexical/pull/9786"><span class="pr-title">[lexical-playground] Bug Fix: recognize spaced and longer thematic breaks<small>meta/lexical #9786</small></span><span class="pr-state merged">Merged</span><span class="pr-arrow" aria-hidden="true">→</span></a></li><li><a href="https://github.com/assistant-ui/assistant-ui/pull/10557"><span class="pr-title">fix(python): finalize producers cancelled before startup<small>assistant-ui/assistant-ui #10557</small></span><span class="pr-state merged">Merged</span><span class="pr-arrow" aria-hidden="true">→</span></a></li><li><a href="https://github.com/egeaydn/tokenburn/pull/14"><span class="pr-title">feat: add CSV output for usage reports<small>egeaydn/tokenburn #14</small></span><span class="pr-state merged">Merged</span><span class="pr-arrow" aria-hidden="true">→</span></a></li><li><a href="https://github.com/mex-memory/mex/pull/296"><span class="pr-title">fix(setup): check Git before showing terminal tool picker<small>mex-memory/mex #296</small></span><span class="pr-state merged">Merged</span><span class="pr-arrow" aria-hidden="true">→</span></a></li><li><a href="https://github.com/run-llama/llama_index/pull/24074"><span class="pr-title">fix(core): preserve chat history when summarization fails<small>run-llama/llama_index #24074</small></span><span class="pr-state open">Open</span><span class="pr-arrow" aria-hidden="true">→</span></a></li><li><a href="https://github.com/run-llama/llama_index/pull/24073"><span class="pr-title">fix(core): avoid persisting rendered memory during recall<small>run-llama/llama_index #24073</small></span><span class="pr-state open">Open</span><span class="pr-arrow" aria-hidden="true">→</span></a></li><li><a href="https://github.com/Nihaluikey6488/kodex-Ecommerce-backend/pull/1"><span class="pr-title">Review backend structure, validation, security, and documentation<small>Nihaluikey6488/kodex-Ecommerce-backend #1</small></span><span class="pr-state open">Open</span><span class="pr-arrow" aria-hidden="true">→</span></a></li></ul>
+    </div></section>
+    <section class="section shell" id="skills" aria-labelledby="skills-title">
+      <div class="section-heading"><h2 id="skills-title">Skills<span>.</span></h2></div>
+      <dl class="skills-list" data-reveal>
+        <div><dt>Languages</dt><dd>JavaScript, TypeScript, Python, SQL, HTML, CSS</dd></div>
+        <div><dt>Frontend</dt><dd>React, Next.js, Vite, Tailwind CSS</dd></div>
+        <div><dt>Backend &amp; data</dt><dd>Node.js, Express, Bun, Hono, FastAPI, GraphQL, WebSockets, MongoDB, PostgreSQL, Redis, Prisma, SQLAlchemy, BullMQ</dd></div>
+        <div><dt>AI engineering</dt><dd>GenAI workflows, RAG, MCP, LangGraph, LangChain, Vercel AI SDK, provider routing, evaluation</dd></div>
+        <div><dt>Infrastructure</dt><dd>Docker, Kubernetes, AWS ECS / Fargate, Azure Container Apps, Azure Queue, GitHub Actions, CI/CD</dd></div>
+      </dl>
+    </section>
+    <section class="section about-section" id="about" aria-labelledby="about-title"><div class="shell split" data-reveal>
+      <h2 id="about-title">About me<span>.</span></h2><div><p class="about-intro">I work across frontend, backend, DevOps, and AI engineering. I’m pursuing an MCA at COER University in Roorkee and occasionally freelance with a small team on MERN and AI-enabled products.</p><p>I completed my BCA at IIMT University, Meerut, in 2024. I also study full-stack development, DevOps, and AI engineering at Sheriyans Coding School.</p></div>
+    </div></section>
+    <section class="notes section" id="notes" aria-labelledby="notes-title">
+      <div class="shell">
+        <div class="section-heading"><div><p class="eyebrow">Notes</p><h2 id="notes-title">From the build<span>.</span></h2></div></div>
+        <div id="note-list" class="note-list"><a class="note-link" href="notes/the-cost-of-a-provider-switch-mid-stream/"><span><strong>The cost of a provider switch mid-stream</strong><small>AI systems · Sep 18, 2026 · 8 min read</small></span><span aria-hidden="true"> →</span></a>
+<a class="note-link" href="notes/tenant-isolation-is-a-query-discipline/"><span><strong>Tenant isolation is a query discipline</strong><small>Security · Sep 08, 2026 · 6 min read</small></span><span aria-hidden="true"> →</span></a>
+<a class="note-link" href="notes/a-code-generation-workspace-needs-a-revision-model/"><span><strong>A code-generation workspace needs a revision model</strong><small>Architecture · Aug 29, 2026 · 7 min read</small></span><span aria-hidden="true"> →</span></a>
+<a class="note-link" href="notes/review-tools-should-show-their-evidence/"><span><strong>Review tools should show their evidence</strong><small>Developer tools · Aug 17, 2026 · 5 min read</small></span><span aria-hidden="true"> →</span></a></div>
+      </div>
+    </section>
+    <section class="section contact" id="contact" aria-labelledby="contact-title"><div class="shell split">
+      <h2 id="contact-title">Let’s talk<span>.</span></h2><div class="contact-links"><a class="button primary" href="mailto:hello@tarunrajgaur.dev" data-contact-open>Write a message <span aria-hidden="true">→</span></a><a class="inline-link" href="https://wa.me/919389043228">WhatsApp <span aria-hidden="true">→</span></a><a class="inline-link" href="mailto:hello@tarunrajgaur.dev">Email <span aria-hidden="true">→</span></a><a class="inline-link" href="https://www.linkedin.com/in/tarun-raj-gaur-413083270/">LinkedIn <span aria-hidden="true">→</span></a><a class="inline-link" href="https://github.com/tarun5004">GitHub <span aria-hidden="true">→</span></a></div>
+    </div></section>
+  </main>
+  <footer class="site-footer"><div class="shell footer-inner"><span>Tarun Raj Gaur</span><a href="#top">Back to top ↑</a></div></footer>
+</body>
+</html>

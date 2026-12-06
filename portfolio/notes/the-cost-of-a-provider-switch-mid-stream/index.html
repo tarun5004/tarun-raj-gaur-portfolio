@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101013">
+  <meta name="description" content="A reliable stream becomes a commitment after the first token.">
+  <title>The cost of a provider switch mid-stream — Tarun Raj Gaur</title>
+  <link rel="stylesheet" href="../../styles.css">
+  <script type="module" src="../../app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header"><div class="shell header-inner"><a class="brand" href="../../"><span class="brand-mark" aria-hidden="true"></span>Tarun Raj Gaur</a><button class="menu" type="button" aria-controls="navigation" aria-expanded="false" hidden>Menu <span aria-hidden="true">+</span></button><nav id="navigation" aria-label="Main navigation"><a href="../../#work">Work</a><a href="../../#about">About</a><a href="../../#notes">Notes</a><a class="nav-contact" href="../../#contact">Contact <span aria-hidden="true">→</span></a></nav></div></header>
+  <main id="main" class="detail shell">
+    <a class="inline-link" href="../../#notes">← Field Notes</a>
+    <article><header class="detail-head"><p class="eyebrow">AI systems</p><h1>The cost of a provider switch mid-stream</h1><p class="detail-intro">A reliable stream becomes a commitment after the first token.</p><p class="note-type">Tarun Raj Gaur · Sep 18, 2026 · 8 min read</p></header>
+      <div class="detail-body"><p>When a provider starts streaming a response, the system has crossed a boundary. Before the first token, a request can still be routed, retried, or rejected. After the first token, a second provider is not a transparent fallback.</p>
+
+      <blockquote>Do not change providers after the first streamed token.</blockquote>
+      <p>The useful design move is to keep the provider adapter canonical and let the policy layer decide the retry boundary. This leaves the streaming path small enough to reason about and makes the dangerous case visible in review.</p>
+      <pre><code>if (streamStarted) {
+  return forwardProviderError(error);
+}
+
+return retryWithBoundedJitter(request);</code></pre></div>
+    </article>
+  </main>
+  <footer class="site-footer"><div class="shell footer-inner"><span><span class="brand-mark" aria-hidden="true"></span> Tarun Raj Gaur</span><a href="../../">Portfolio <span aria-hidden="true">→</span></a></div></footer>
+</body>
+</html>

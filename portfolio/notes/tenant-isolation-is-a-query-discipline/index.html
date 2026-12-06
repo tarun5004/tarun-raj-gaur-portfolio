@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101013">
+  <meta name="description" content="Every read, write, log, and job must remember the boundary.">
+  <title>Tenant isolation is a query discipline — Tarun Raj Gaur</title>
+  <link rel="stylesheet" href="../../styles.css">
+  <script type="module" src="../../app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header"><div class="shell header-inner"><a class="brand" href="../../"><span class="brand-mark" aria-hidden="true"></span>Tarun Raj Gaur</a><button class="menu" type="button" aria-controls="navigation" aria-expanded="false" hidden>Menu <span aria-hidden="true">+</span></button><nav id="navigation" aria-label="Main navigation"><a href="../../#work">Work</a><a href="../../#about">About</a><a href="../../#notes">Notes</a><a class="nav-contact" href="../../#contact">Contact <span aria-hidden="true">→</span></a></nav></div></header>
+  <main id="main" class="detail shell">
+    <a class="inline-link" href="../../#notes">← Field Notes</a>
+    <article><header class="detail-head"><p class="eyebrow">Security</p><h1>Tenant isolation is a query discipline</h1><p class="detail-intro">Every read, write, log, and job must remember the boundary.</p><p class="note-type">Tarun Raj Gaur · Sep 08, 2026 · 6 min read</p></header>
+      <div class="detail-body"><p>The hard part of multi-tenancy is not naming the organisation field. It is making every read, write, log, and job remember the boundary.</p>
+      <blockquote>The trusted tenant scope belongs to the server, not the request body.</blockquote>
+      <p>A query that is correct in isolation can still be unsafe when its scope is inferred from client input. Tenant context should be resolved once, carried through the service boundary, and applied to every owned resource operation.</p></div>
+    </article>
+  </main>
+  <footer class="site-footer"><div class="shell footer-inner"><span><span class="brand-mark" aria-hidden="true"></span> Tarun Raj Gaur</span><a href="../../">Portfolio <span aria-hidden="true">→</span></a></div></footer>
+</body>
+</html>
