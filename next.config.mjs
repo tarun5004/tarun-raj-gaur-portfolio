@@ -15,6 +15,7 @@ const portfolioPages = ['work', 'notes'].flatMap(section => {
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  experimental: { serverActions: { bodySizeLimit: "3mb" } },
   async rewrites() {
     return {
       beforeFiles: [
