@@ -103,7 +103,8 @@ import "./contact.js";
 
 const projectFilters = document.querySelector('#project-filters');
 if (projectFilters) {
-  const projects = [...document.querySelectorAll('[data-kind]')];
+  const projects = [...document.querySelectorAll('#work [data-kind]')];
+  const collaborations = document.querySelector('#collaborations');
   const buttons = [...projectFilters.querySelectorAll('button')];
   const status = document.querySelector('#project-filter-status');
 
@@ -111,6 +112,7 @@ if (projectFilters) {
     for (const project of projects) {
       project.hidden = filter !== 'all' && !project.dataset.kind.split(' ').includes(filter);
     }
+    collaborations.hidden = filter !== 'all' && filter !== 'collaborative';
     for (const button of buttons) {
       button.setAttribute('aria-pressed', String(button.dataset.projectFilter === filter));
     }
@@ -127,10 +129,11 @@ if (projectFilters) {
 
   window.addEventListener('hashchange', () => {
     const project = projects.find(item => '#' + item.id === location.hash);
-    if (project?.hidden) {
+    const target = location.hash === '#collaborations' ? collaborations : project;
+    if (target?.hidden) {
       showProjects('all');
       status.textContent = '';
-      project.scrollIntoView();
+      target.scrollIntoView();
     }
   });
 }
