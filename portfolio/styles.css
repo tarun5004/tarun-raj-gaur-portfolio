@@ -247,3 +247,5 @@ h2 > span, .hero-dot { color: var(--accent); }
 .collaboration-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 26px; padding-block: 19px; border-top: 1px solid var(--line); }
 .collaboration-row h3 { font-size: 1.45rem; letter-spacing: -.035em; }
 .collaboration-row p { max-width: 64ch; color: var(--muted); }
+.collaboration-preview { flex: 0 0 100%; margin-top: 5px; border: 1px solid var(--line); }
+.collaboration-preview img { width: 100%; height: auto; }
