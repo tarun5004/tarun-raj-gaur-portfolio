@@ -1,14 +1,13 @@
-import { communityPosts } from '@/lib/community/posts';
+import { postCover } from '@/lib/community/posts';
 
 export const dynamic = 'force-dynamic';
 
 export async function GET(_: Request, { params }: { params: { slug: string } }) {
-  const posts = await communityPosts();
-  const post = await posts?.findOne({ slug: params.slug, status: 'published' }, { projection: { cover: 1 } });
-  if (!post?.cover) return new Response(null, { status: 404 });
-  return new Response(Uint8Array.from(post.cover.data.value()), {
+  const photo = await postCover(params.slug);
+  if (!photo) return new Response(null, { status: 404 });
+  return new Response(Uint8Array.from(photo.data), {
     headers: {
-      'content-type': post.cover.mime,
+      'content-type': photo.mime,
       'cache-control': 'no-store',
       'x-content-type-options': 'nosniff',
     },

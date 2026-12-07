@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { communityPosts } from '@/lib/community/posts';
+import { authorPost, authorPosts } from '@/lib/community/posts';
 import { currentProfile } from '@/lib/community/profiles';
 import { removeCommunityPost, saveCommunityPost, saveCommunityProfile } from './actions';
 import PhotoPicker from './PhotoPicker';
@@ -20,7 +20,7 @@ export default async function Studio({ searchParams }: { searchParams: { edit?: 
   const key = searchParams.message;
   const notice = key && Object.prototype.hasOwnProperty.call(messages, key) ? messages[key as keyof typeof messages] : null;
 
-  if (!process.env.MONGODB_URI) return <><h1>Write a post<span>.</span></h1><p>Publishing setup is pending.</p></>;
+  if (!process.env.DATABASE_URL) return <><h1>Write a post<span>.</span></h1><p>Publishing setup is pending.</p></>;
 
   const profile = await currentProfile();
   if (!profile || searchParams.profile) return (
@@ -42,9 +42,10 @@ export default async function Studio({ searchParams }: { searchParams: { edit?: 
     </>
   );
 
-  const posts = await communityPosts();
-  const entries = await posts?.find({ authorId: profile.id }).project({ slug: 1, title: 1, status: 1 }).sort({ createdAt: -1 }).toArray() ?? [];
-  const selected = searchParams.edit ? await posts?.findOne({ slug: searchParams.edit, authorId: profile.id }, { projection: { 'cover.data': 0 } }) : null;
+  const [entries, selected] = await Promise.all([
+    authorPosts(profile.id),
+    searchParams.edit ? authorPost(profile.id, searchParams.edit) : null,
+  ]);
 
   return (
     <>

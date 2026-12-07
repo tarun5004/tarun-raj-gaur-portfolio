@@ -1,10 +1,9 @@
 'use server';
 
-import { Binary } from 'mongodb';
 import { redirect } from 'next/navigation';
 import { revalidatePath } from 'next/cache';
-import { communityPosts, newPostSlug } from '@/lib/community/posts';
-import type { CommunityPost } from '@/lib/community/posts';
+import { deletePost, insertPost, updatePost } from '@/lib/community/posts';
+import type { Cover, PostInput } from '@/lib/community/posts';
 import { currentProfile, saveProfile } from '@/lib/community/profiles';
 
 const studio = '/community/studio';
@@ -27,12 +26,12 @@ async function readImage(form: FormData, name: string, maxBytes: number, alt: st
     : buffer.subarray(0, 4).toString() === 'RIFF' && buffer.subarray(8, 12).toString() === 'WEBP' ? 'image/webp' : null;
   if (!mime) throw new Error('Unsupported image');
   if (!alt) throw new Error('Image description required');
-  return { data: new Binary(buffer), mime, alt };
+  return { data: buffer, mime, alt };
 }
 
 export async function saveCommunityProfile(form: FormData) {
   let name: string;
-  let photo: CommunityPost['cover'];
+  let photo: Cover | undefined;
   try {
     name = field(form, 'name', 60);
     if (!name) throw new Error('Name required');
@@ -50,8 +49,8 @@ export async function saveCommunityPost(form: FormData) {
   if (!profile) redirect(studio + '?message=profile');
   const slug = field(form, 'slug', 120);
   const editor = slug ? `${studio}?edit=${encodeURIComponent(slug)}&` : studio + '?';
-  let values: Pick<CommunityPost, 'title' | 'summary' | 'body' | 'status' | 'kind'>;
-  let cover: CommunityPost['cover'];
+  let values: PostInput;
+  let cover: Cover | undefined;
   try {
     values = {
       title: field(form, 'title', 120),
@@ -66,22 +65,10 @@ export async function saveCommunityPost(form: FormData) {
     redirect(editor + 'message=invalid');
   }
 
-  const posts = await communityPosts();
-  if (!posts) redirect(editor + 'message=unavailable');
-  const now = new Date();
-  if (!slug) {
-    const post: CommunityPost = { ...values, authorId: profile.id, slug: newPostSlug(values.title), createdAt: now, publishedAt: values.status === 'published' ? now : null };
-    if (cover) post.cover = cover;
-    await posts.insertOne(post);
-  } else {
-    const current = await posts.findOne({ slug, authorId: profile.id }, { projection: { publishedAt: 1 } });
-    if (!current) redirect(studio);
-    const unset = !cover && form.get('removeCover') === 'on' ? { cover: '' as const } : null;
-    await posts.updateOne({ slug, authorId: profile.id }, {
-      $set: { ...values, ...(cover ? { cover } : {}), publishedAt: values.status === 'published' ? current.publishedAt ?? now : null },
-      ...(unset ? { $unset: unset } : {}),
-    });
-  }
+  const saved = slug
+    ? await updatePost(profile.id, slug, values, cover, form.get('removeCover') === 'on')
+    : await insertPost(profile.id, values, cover);
+  if (!saved) redirect(studio);
   revalidatePath('/community', 'layout');
   redirect(studio + (values.status === 'published' ? '?message=published' : '?message=draft'));
 }
@@ -90,9 +77,8 @@ export async function removeCommunityPost(form: FormData) {
   const profile = await currentProfile();
   if (!profile) redirect(studio + '?message=profile');
   const slug = field(form, 'slug', 120);
-  const posts = await communityPosts();
-  if (slug && posts && form.get('confirm') === 'on') {
-    await posts.deleteOne({ slug, authorId: profile.id });
+  if (slug && form.get('confirm') === 'on') {
+    await deletePost(profile.id, slug);
     revalidatePath('/community', 'layout');
   }
   redirect(studio);
