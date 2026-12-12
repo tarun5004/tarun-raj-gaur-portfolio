@@ -249,3 +249,7 @@ h2 > span, .hero-dot { color: var(--accent); }
 .collaboration-row p { max-width: 64ch; color: var(--muted); }
 .collaboration-preview { flex: 0 0 100%; margin-top: 5px; border: 1px solid var(--line); }
 .collaboration-preview img { width: 100%; height: auto; }
+
+.cv-links { margin-top: 22px; padding-top: 14px; border-top: 1px solid var(--line); }
+.cv-links h3 { margin: 0 0 7px; font-size: 1.05rem; }
+.cv-links ul { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 0; padding: 0; list-style: none; }
